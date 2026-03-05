@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "helix-ai": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "/path/to/helix-ai/mcp-server.ts"
+      ],
+      "env": {
+        "GEMINI_API_KEY": "AIzaSyCeZQ8frSkHchTxft7cjU8YsKcYtWyg1mM"
+      }
+    }
+  }
+}

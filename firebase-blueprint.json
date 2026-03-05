@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Folder": {
+      "title": "Folder",
+      "description": "A container for organizing chat projects.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "uid": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "uid", "created_at"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A chat project containing messages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "folderId": { "type": "string" },
+        "uid": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "uid", "created_at"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message within a chat project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "uid": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "role", "content", "uid", "created_at"]
+    }
+  },
+  "firestore": {
+    "/folders/{folderId}": {
+      "schema": "Folder",
+      "description": "User folders"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "User chat projects"
+    },
+    "/projects/{projectId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a project"
+    }
+  }
+}

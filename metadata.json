@@ -1,0 +1,9 @@
+{
+  "name": "HELIX AI Assistant",
+  "description": "A sophisticated AI assistant with voice capabilities, real-time search, and Model Context Protocol (MCP) support for seamless tool integration.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ]
+}

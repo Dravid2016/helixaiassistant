@@ -1,0 +1,14 @@
+services:
+  helix-ai:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - NODE_ENV=production
+    volumes:
+      - helix-data:/app/data
+    restart: always
+
+volumes:
+  helix-data:
